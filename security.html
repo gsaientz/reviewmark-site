@@ -31,7 +31,7 @@
 <p><strong>Processed (page metadata only):</strong> page IDs, titles, space IDs/keys, parent IDs, page status, labels, inbound-link counts; created/last-modified/last-reviewed dates; review dates and cadences; Atlassian account IDs and display names of owners, reviewers, and audit actors; reminder state; archive/restore run records; audit entries.</p>
 <p><strong>Never processed or stored:</strong></p>
 <ul>
-<li>Page bodies/content (scans request metadata fields only)</li>
+<li>Page bodies/content stored (scans request metadata fields only; archive previews read bodies transiently in memory to detect inbound links and never store them)</li>
 <li>Email addresses (owners are identified by account ID)</li>
 <li>Attachment or comment contents (Confluence preserves them during native archiving; Reviewmark does not copy them)</li>
 <li>Analytics or tracking data (no analytics SDKs or third-party trackers)</li>
