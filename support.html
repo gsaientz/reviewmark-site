@@ -69,7 +69,7 @@
 <li>Set a <strong>per-page override</strong> (cadence or threshold) from the page&#x27;s Reviewmark byline item.</li>
 </ul>
 <h3>What Reviewmark stores</h3>
-<p>Reviewmark stores page metadata only — page IDs, titles, space IDs, owner account IDs, and dates — inside your Atlassian site. It never reads or stores page bodies, and it makes no calls outside Atlassian. Details: <a href="privacy-policy.md">Privacy policy</a> and <a href="security-statement.md">Security statement</a>.</p>
+<p>Reviewmark stores page metadata only — page IDs, titles, space IDs, owner account IDs, and dates — inside your Atlassian site. It never stores page bodies (read only transiently during archive previews to detect inbound links), and it makes no calls outside Atlassian. Details: <a href="privacy-policy.md">Privacy policy</a> and <a href="security-statement.md">Security statement</a>.</p>
 <h3>Next steps</h3>
 <ul>
 <li><a href="owners-and-reviews.md">Owners and reviews</a> — assignment, fallback owners, bulk reassign, marking pages reviewed</li>
@@ -216,14 +216,14 @@
 <li><strong>Permissions are preserved.</strong> Page restrictions travel with the page through archive and restore. Reviewmark checks your archive permission per page before the run; pages you can&#x27;t archive are skipped and reported.</li>
 <li><strong>Search and Rovo.</strong> Archived pages are removed from the page tree and Confluence search defaults, and are excluded from Rovo answers. That is the point of the Rovo-readiness worklist: stale pages that are still live keep answering questions until they are reviewed, updated, or archived.</li>
 </ul>
-<h3>One-click restore</h3>
+<h3>Guided restore</h3>
 <p>Every archive run records each page&#x27;s <strong>original parent and position</strong> in the tree. To undo:</p>
 <ul>
-<li>Open the run in the archive run log (or open the page&#x27;s governance history).</li>
-<li>Click <strong>Restore</strong> for the whole run, or restore single pages.</li>
-<li>Pages return to the exact spot each page came from, archive markers are removed, and the restore is written to the audit trail.</li>
+<li>Open the run in the archive run log and click <strong>Restore</strong> for the whole run, or restore single pages.</li>
+<li>Confluence&#x27;s API cannot unarchive pages directly, so Reviewmark asks you to open each page and click Confluence&#x27;s own <strong>Restore</strong> in the banner at the top of the page. Reviewmark links you straight to each page.</li>
+<li>Click <strong>Finish restore</strong> in Reviewmark. The page returns to the exact spot it came from, archive markers are removed, and the restore is written to the audit trail.</li>
 </ul>
-<p>Restore works the same on every plan for pages archived through Reviewmark. On Free plans, pages moved to an archive space through the guided workflow are restored by moving them back; Reviewmark&#x27;s run log records their original location to make that exact.</p>
+<p>Restore works the same on every plan for pages archived through Reviewmark. On Free plans, pages moved to an archive space through the guided workflow are restored by moving them back directly (no native Restore click needed); Reviewmark&#x27;s run log records their original location to make that exact.</p>
 <h3>Moving to an archive space (Free-plan fallback)</h3>
 <p>On Free plans, the guided fallback moves previewed pages to an archive space you choose. Be aware that moving a page to a different space can change its inherited permissions — Reviewmark warns about this in the preview. Page IDs, links, and governance history are preserved by the move.</p>
 <h3>Space homepages and edge cases</h3>
@@ -287,7 +287,7 @@
 <p>Atlassian billing moves you to the paid tier for your user count. Your governance data carries over unchanged.</p>
 <h3>What data does Reviewmark store?</h3>
 <p><strong>Stored (page metadata only):</strong> page IDs, titles, space IDs, parent IDs, owner/reviewer account IDs and display names, created / last-modified / last-reviewed dates, labels, inbound-link counts, review dates and cadences, reminder state, archive run records, and the audit trail.</p>
-<p><strong>Never stored:</strong> page bodies. Reviewmark never reads or stores page content. Email addresses are not required and not stored — owners are identified by Atlassian account ID.</p>
+<p><strong>Never stored:</strong> page bodies. Reviewmark never stores page content; page bodies are read only transiently during an archive preview to detect inbound links. Email addresses are not required and not stored — owners are identified by Atlassian account ID.</p>
 <p><strong>Where is it stored?</strong> Inside your Atlassian site: Forge-hosted storage plus one Confluence content property per governed page. Data residency follows your Confluence site. See the <a href="privacy-policy.md">Privacy policy</a> and <a href="security-statement.md">Security statement</a>.</p>
 <p><strong>Does any data leave Atlassian?</strong></p>
 <p>No. Reviewmark runs on Atlassian Forge with zero external egress — no external servers, no analytics SDKs, no third-party processors beyond Atlassian. Reminders are Confluence comments with @mentions, delivered by Confluence itself.</p>
@@ -297,7 +297,7 @@
 <p><strong>Does Reviewmark work on Standard and Free Confluence plans?</strong></p>
 <p>Yes — scanning, owners, reminders, the cross-space dashboard, and the audit trail work on every plan. The one plan-dependent behavior is archiving, because Confluence&#x27;s archive API is plan-gated: Premium/Enterprise archives in bulk (≤300 pages per call); Standard archives one page at a time through the same previewed run; Free cannot API-archive, so Reviewmark labels archive candidates and guides a move to an archive space. See <a href="archiving-and-restore.md">Archiving and restore</a>.</p>
 <p><strong>Does Reviewmark delete pages?</strong></p>
-<p>No. Reviewmark never auto-archives and never auto-deletes. Archiving uses Confluence&#x27;s native archive, is previewed and confirmed by a person every time, and is reversible with one-click restore. Deleting is always a manual Confluence action.</p>
+<p>No. Reviewmark never auto-archives and never auto-deletes. Archiving uses Confluence&#x27;s native archive, is previewed and confirmed by a person every time, and is reversible: restore uses Confluence's own Restore click, then Reviewmark returns the page to its exact original position. Deleting is always a manual Confluence action.</p>
 <p><strong>Does marking a page reviewed notify watchers or create a version?</strong></p>
 <p>No. Mark reviewed records who checked the page and when, without editing it, creating a version, or notifying watchers. If the page is edited afterwards, its status resets to Needs review.</p>
 <p><strong>Does Reviewmark use AI?</strong></p>
