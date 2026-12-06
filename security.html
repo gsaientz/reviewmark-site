@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Statement — Reviewmark</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #172b4d; margin: 0; line-height: 1.55; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 48px; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { border: 1px solid #dfe1e6; padding: 8px; text-align: left; vertical-align: top; }
+  footer { border-top: 1px solid #dfe1e6; padding: 18px 20px; text-align: center; color: #5e6c84; font-size: 0.9rem; }
+  footer a { color: #0052cc; }
+</style>
+</head>
+<body>
+<main>
+<h1>Reviewmark Security &amp; Data-Handling Statement</h1>
+<p><strong>Provider:</strong> Northbeam Labs · <strong>Contact for security reports:</strong> support@reviewmark.app</p>
+<p><strong>Last updated:</strong> 6 December 2026</p>
+<p>This statement describes how Reviewmark handles data and security. It is written to match the app as built: every claim below is checkable against the app&#x27;s Forge manifest, Marketplace listing, and in-product behavior.</p>
+<h2>Runs on Atlassian</h2>
+<p>Reviewmark is built on Atlassian Forge and qualifies for Atlassian&#x27;s <strong>Runs on Atlassian</strong> program:</p>
+<ul>
+<li><strong>Atlassian-hosted compute and storage only.</strong> All app code runs in Forge functions; all app data is stored in Forge-hosted storage and Confluence content properties inside the customer&#x27;s site.</li>
+<li><strong>No external egress.</strong> The manifest declares no external-fetch permissions, no remotes, no web triggers, and no Connect modules. The app makes no calls to systems outside Atlassian.</li>
+<li><strong>Data residency follows the host product.</strong> Forge storage residency matches the customer&#x27;s Confluence site residency settings.</li>
+<li><strong>No vendor access to customer data.</strong> Northbeam Labs does not operate servers holding customer data and has no access to a site&#x27;s Reviewmark records. Support works from information customers choose to share (exports, screenshots, logs).</li>
+</ul>
+<h2>What data is processed — and what is not</h2>
+<p><strong>Processed (page metadata only):</strong> page IDs, titles, space IDs/keys, parent IDs, page status, labels, inbound-link counts; created/last-modified/last-reviewed dates; review dates and cadences; Atlassian account IDs and display names of owners, reviewers, and audit actors; reminder state; archive/restore run records; audit entries.</p>
+<p><strong>Never processed or stored:</strong></p>
+<ul>
+<li>Page bodies/content (scans request metadata fields only)</li>
+<li>Email addresses (owners are identified by account ID)</li>
+<li>Attachment or comment contents (Confluence preserves them during native archiving; Reviewmark does not copy them)</li>
+<li>Analytics or tracking data (no analytics SDKs or third-party trackers)</li>
+</ul>
+<h2>Storage locations</h2>
+<table>
+<tr><th>Store</th><th>Contents</th><th>Location</th></tr>
+<tr><td>Forge SQL</td><td>Governance index (page/space/owner/dates/status), audit trail, archive run records</td><td>Forge-hosted, inside the customer&#x27;s Atlassian site</td></tr>
+<tr><td>Forge key-value storage</td><td>App settings, scan checkpoints/job state</td><td>Forge-hosted, inside the customer&#x27;s site</td></tr>
+<tr><td>Confluence content properties</td><td>One governance property per governed page (owner, review date, cadence, review state)</td><td>Stored by Confluence with the page</td></tr>
+<tr><td>Confluence comments</td><td>Reminder @mention comments</td><td>Stored by Confluence as ordinary page comments</td></tr>
+</table>
+<h2>Permissions model</h2>
+<ul>
+<li><strong>Confluence permissions always apply.</strong> Requested scopes grant potential access only; they never override space or page restrictions.</li>
+<li><strong>User-initiated actions act as the user.</strong> Owner changes, bulk actions, and archive/restore runs execute with the invoking user&#x27;s permissions, are permission-checked per page, and skip + report pages the user cannot act on.</li>
+<li><strong>Scheduled jobs act as the app</strong> within its granted scopes and site permissions (daily scan, reminder scheduling). Reminder comments are posted by the app; failures (e.g. comment restrictions) are surfaced on the dashboard.</li>
+<li><strong>Role gating:</strong> site settings require site admin; space settings require space admin; settings are re-checked server-side, not merely hidden in the UI.</li>
+<li><strong>License enforcement is server-side.</strong> Unlicensed sites run read-only (no scans, reminders, or writes); customer data is retained and exportable.</li>
+</ul>
+<h2>Scopes requested, and why</h2>
+<table>
+<tr><th>Scope</th><th>Justification</th></tr>
+<tr><td>`storage:app`</td><td>Forge-hosted storage for the governance index, settings, scan state, and audit records.</td></tr>
+<tr><td>`search:confluence`</td><td>CQL search by space/date/labels during scans (metadata fields only).</td></tr>
+<tr><td>`read:confluence-content.all`</td><td>Page metadata (version/history dates, space, labels, ancestors) for flagged pages. Bodies are never requested.</td></tr>
+<tr><td>`read:confluence-content.summary`</td><td>Lightweight content summaries for dashboard listings.</td></tr>
+<tr><td>`read:confluence-space.summary`</td><td>List spaces for governed-space selection and per-space rollups.</td></tr>
+<tr><td>`read:space:confluence`</td><td>Space details/operations for correct space-level gating.</td></tr>
+<tr><td>`read:page:confluence`</td><td>Page records (ID, title, space, parent, status, owner, version dates) for the index and restore bookkeeping.</td></tr>
+<tr><td>`write:page:confluence`</td><td>Owner/status updates on explicit user action (assign owner, restore), with the user&#x27;s permissions.</td></tr>
+<tr><td>`read:confluence-props`</td><td>Read Reviewmark&#x27;s per-page governance property.</td></tr>
+<tr><td>`write:confluence-props`</td><td>Write/update the governance property when owners, cadences, or review states change.</td></tr>
+<tr><td>`write:confluence-content`</td><td>Reminder comments, governance labels, and Confluence&#x27;s native archive endpoint for admin-confirmed runs.</td></tr>
+<tr><td>`read:comment:confluence`</td><td>Comment metadata to prevent duplicate reminders and confirm reminder state.</td></tr>
+<tr><td>`write:comment:confluence`</td><td>Post footer-comment reminders with @mentions (Confluence delivers notifications).</td></tr>
+<tr><td>`read:confluence-user`</td><td>Resolve account IDs to display names; detect deactivated owners so reminders escalate.</td></tr>
+<tr><td>`read:confluence-content.permission`</td><td>Permission checks before bulk actions so restricted pages are skipped and reported.</td></tr>
+</table>
+<p>No broad configuration scopes (such as `manage:confluence-configuration`) are requested. The submitted manifest is the source of truth; scope changes ship as major versions requiring admin approval.</p>
+<h2>Platform security</h2>
+<ul>
+<li><strong>Transport and storage protection</strong> are provided by the Atlassian Forge/Confluence platform (TLS in transit; Atlassian-managed storage protection at rest). Reviewmark adds no external endpoints to protect.</li>
+<li><strong>No secrets in the app.</strong> Reviewmark requires no API keys, tokens, or customer credentials; all Confluence access uses Forge&#x27;s platform authentication.</li>
+<li><strong>Least-privilege API use.</strong> Scans use metadata-only queries with bounded concurrency and rate-limit backoff; dashboard reads come from the app&#x27;s index, not live whole-site queries.</li>
+</ul>
+<h2>Dependency and vulnerability management</h2>
+<ul>
+<li>Reviewmark is built with current Forge runtime and tooling (`nodejs24.x`, current Forge CLI and `@forge/*` packages at submission).</li>
+<li>We monitor dependencies for known vulnerabilities and <strong>patch promptly</strong> — critical and high-severity issues are prioritized ahead of feature work, consistent with Atlassian&#x27;s Marketplace security scanning, which can block approval for vulnerable dependencies.</li>
+<li>Security fixes that require new scopes or egress changes are treated as major versions with admin approval, per Forge rules.</li>
+</ul>
+<h2>Data deletion</h2>
+<ul>
+<li><strong>In-app erasure:</strong> site admins can run &quot;remove governance data&quot; to delete Reviewmark&#x27;s stored records, per-page governance properties, and governance labels at any time.</li>
+<li><strong>Uninstall:</strong> processing stops on uninstall; Forge-hosted storage follows Atlassian&#x27;s Forge data-lifecycle rules. Run in-app erasure before uninstalling to also remove content properties and labels. Reminder comments remain ordinary Confluence comments under the site&#x27;s control.</li>
+<li><strong>Export before deletion:</strong> dashboard views and the audit trail export to CSV, including in read-only mode.</li>
+</ul>
+<h2>Reporting a security issue</h2>
+<p>Email support@reviewmark.app with a description of the issue and steps to reproduce. We acknowledge security reports within 1–2 business days. Please do not include other customers&#x27; data in reports.</p>
+<h2>Related documents</h2>
+<ul>
+<li><a href="privacy-policy.md">Privacy policy</a></li>
+<li><a href="faq.md#what-data-does-reviewmark-store">FAQ</a></li>
+<li><a href="archiving-and-restore.md">Archiving and restore</a> — plan-dependent archive behavior</li>
+</ul>
+</main>
+<footer>
+  Reviewmark by Northbeam Labs · <a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="security.html">Security</a> · <a href="support.html">Support</a>
+</footer>
+</body>
+</html>

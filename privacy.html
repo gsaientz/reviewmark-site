@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Reviewmark</title>
+<style>
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #172b4d; margin: 0; line-height: 1.55; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 48px; }
+  table { border-collapse: collapse; width: 100%; margin: 1rem 0; }
+  th, td { border: 1px solid #dfe1e6; padding: 8px; text-align: left; vertical-align: top; }
+  footer { border-top: 1px solid #dfe1e6; padding: 18px 20px; text-align: center; color: #5e6c84; font-size: 0.9rem; }
+  footer a { color: #0052cc; }
+</style>
+</head>
+<body>
+<main>
+<h1>Reviewmark Privacy Policy</h1>
+<p><strong>Effective date:</strong> 6 December 2026</p>
+<p><strong>Provider:</strong> Northbeam Labs (operated by Gabriel Saientz)</p>
+<p><strong>Contact:</strong> support@reviewmark.app</p>
+<p>This policy describes how Reviewmark, a Confluence Cloud app built on Atlassian Forge, processes data. It is written to be plain and checkable: if a statement here ever stops being true, we will update this policy before the change takes effect for existing customers.</p>
+<h2>The short version</h2>
+<ul>
+<li>Reviewmark processes <strong>page metadata only</strong> — never page bodies.</li>
+<li>All Reviewmark data stays <strong>inside your Atlassian site</strong>. The app makes no calls to systems outside Atlassian.</li>
+<li>We have <strong>no external servers and no sub-processors beyond Atlassian</strong>.</li>
+<li>You can <strong>export</strong> your governance data at any time and <strong>erase</strong> it with an in-app admin action.</li>
+</ul>
+<h2>Data we process</h2>
+<p>Reviewmark processes the following data from your Confluence site, at the direction of your site administrators, to provide content-governance functions (freshness scanning, owners, reminders, archiving, audit):</p>
+<table>
+<tr><th>Data</th><th>Examples</th><th>Why</th></tr>
+<tr><td>Page metadata</td><td>Page IDs, titles, space IDs/keys, parent page IDs, page status</td><td>Build the governance index, dashboard, and restore bookkeeping</td></tr>
+<tr><td>Dates</td><td>Page created/last-modified dates, review dates, cadences, last-reviewed dates</td><td>Freshness buckets and reminder scheduling</td></tr>
+<tr><td>People identifiers</td><td>Atlassian account IDs and display names of page owners, reviewers, and actors in the audit trail</td><td>Assign owners, send @mention reminders, detect deactivated owners, keep the audit trail</td></tr>
+<tr><td>Labels and link counts</td><td>Confluence labels on governed pages; counts of inbound links to a page</td><td>Exclusions, filtering, archive-preview warnings</td></tr>
+<tr><td>Reviewmark records</td><td>Governance settings, snoozes with reasons, archive/restore run logs, audit entries</td><td>Operate the features described in the documentation</td></tr>
+</table>
+<p><strong>Data we do not process:</strong></p>
+<ul>
+<li><strong>Page bodies/content.</strong> Reviewmark never reads or stores the body of any Confluence page. Scans use metadata fields only.</li>
+<li><strong>Email addresses.</strong> Owners are identified by Atlassian account ID. Reviewmark does not require or store email addresses.</li>
+<li><strong>Attachments, comments content, or files</strong> beyond what Confluence itself preserves during native archiving (Reviewmark does not copy them).</li>
+<li><strong>Tracking/analytics data.</strong> Reviewmark ships no analytics SDK, advertising, or third-party trackers.</li>
+</ul>
+<h2>Where data is stored</h2>
+<ul>
+<li><strong>Forge-hosted storage</strong> (Forge SQL and key-value storage) provisioned inside your Atlassian site for the app installation.</li>
+<li><strong>Confluence content properties:</strong> one governance property per governed page (owner, review date, cadence, review state), stored by Confluence with the page.</li>
+<li><strong>Reminder comments:</strong> reminder @mentions are ordinary Confluence page comments, stored by Confluence like any other comment.</li>
+</ul>
+<p>Data residency follows your Confluence site&#x27;s Atlassian data-residency settings. Northbeam Labs does not operate servers that store customer data, and does not have access to your site&#x27;s Reviewmark data. If you contact support and choose to share exports or screenshots, we use them only to resolve your request.</p>
+<h2>Data sharing and transfers</h2>
+<ul>
+<li><strong>No external transfer.</strong> Reviewmark declares no external egress. It does not send data to Northbeam Labs systems or to any third party.</li>
+<li><strong>Sub-processors:</strong> none beyond Atlassian, whose Forge platform hosts the app&#x27;s compute and storage under Atlassian&#x27;s own terms and privacy policy.</li>
+<li><strong>No sale of data.</strong> We do not sell personal data, and we do not use customer data for advertising or product training.</li>
+</ul>
+<h2>Retention</h2>
+<ul>
+<li>Governance data is retained while Reviewmark is installed on your site, including read-only retention if a license lapses (so your audit history remains available and exportable). We do not delete customer data on license lapse.</li>
+<li>Audit entries are append-only while the app is installed; they are removed by the erasure actions below, not edited.</li>
+</ul>
+<h2>Deletion and your controls</h2>
+<ul>
+<li><strong>In-app erasure:</strong> a site admin can run <strong>&quot;remove governance data&quot;</strong> in Reviewmark settings at any time. This deletes Reviewmark&#x27;s stored records, per-page governance properties, and governance labels. We recommend running it before uninstalling. Reminder comments already posted remain ordinary Confluence comments under your site&#x27;s control.</li>
+<li><strong>Uninstall:</strong> uninstalling the app ends processing. Forge-hosted app storage is handled under Atlassian&#x27;s Forge data-lifecycle rules. Content properties are removed by the in-app erasure action above — run it before uninstalling for complete removal.</li>
+<li><strong>Export:</strong> dashboard views and the audit trail export to CSV at any time, including in read-only mode.</li>
+<li><strong>Individual requests:</strong> because data is processed at your site administrators&#x27; direction and stored in your Atlassian site, requests from individuals (access, correction, erasure) should go to your site administrators, who can act through the controls above. You can also contact us at support@reviewmark.app and we will assist your administrators.</li>
+</ul>
+<h2>Security</h2>
+<p>Reviewmark runs on Atlassian Forge (Runs on Atlassian): Atlassian-hosted compute and storage, no egress, permissions enforced by Confluence, and bulk actions that act with the invoking user&#x27;s permissions. See the <a href="security.html">Security statement</a> for the scope-by-scope justification, storage locations, and our dependency-patching commitment. Security reports: support@reviewmark.app.</p>
+<h2>Children</h2>
+<p>Reviewmark is a workplace tool for Confluence Cloud sites and is not directed at children.</p>
+<h2>Changes to this policy</h2>
+<p>If we change this policy, we will post the updated version at this URL with a new effective date and, for material changes affecting existing customers, give notice through the Marketplace listing or support channel before the change takes effect.</p>
+<h2>Contact</h2>
+<p>Northbeam Labs (operated by Gabriel Saientz)</p>
+<p>Email: support@reviewmark.app</p>
+</main>
+<footer>
+  Reviewmark by Northbeam Labs · <a href="index.html">Home</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="security.html">Security</a> · <a href="support.html">Support</a>
+</footer>
+</body>
+</html>
