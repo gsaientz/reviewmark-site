@@ -17,14 +17,14 @@
 <main>
 <h1>Reviewmark support</h1>
 <p>Email <a href="mailto:support@reviewmark.app">support@reviewmark.app</a> — first response within 1–2 business days. Guides below cover setup, owners and reviews, reminders, archiving and restore, the dashboard and audit trail, and common questions.</p>
-<h2>Getting started with Reviewmark</h2>
+<h2 id="getting-started">Getting started with Reviewmark</h2>
 <p>Reviewmark adds page reviews, owners, reminders, safe archiving, and a cross-space governance dashboard to Confluence Cloud. Setup takes about 10 minutes: install, pick a template, choose your spaces, and see your first scan results. There is no workflow builder to configure.</p>
 <h3>Before you start</h3>
 <ul>
 <li>You need <strong>site admin</strong> access to install Reviewmark and complete site setup.</li>
 <li><strong>Space admins</strong> can adjust settings for their own spaces afterwards (thresholds, defaults).</li>
-<li>Reviewmark works on Confluence <strong>Free, Standard, Premium, and Enterprise</strong>. One feature behaves differently by plan — bulk archiving — because Confluence&#x27;s archive API is plan-gated by Atlassian. See <a href="archiving-and-restore.md">Archiving and restore</a> for the exact behavior on your plan. Everything else (scanning, owners, reminders, dashboard, audit trail) works the same on every plan.</li>
-<li>The Reviewmark interface is <strong>desktop web</strong> (Forge apps do not render in the Confluence mobile app). Reminders still reach mobile through Confluence notifications. See <a href="reminders.md">Reminders</a>.</li>
+<li>Reviewmark works on Confluence <strong>Free, Standard, Premium, and Enterprise</strong>. One feature behaves differently by plan — bulk archiving — because Confluence&#x27;s archive API is plan-gated by Atlassian. See <a href="#archiving-and-restore">Archiving and restore</a> for the exact behavior on your plan. Everything else (scanning, owners, reminders, dashboard, audit trail) works the same on every plan.</li>
+<li>The Reviewmark interface is <strong>desktop web</strong> (Forge apps do not render in the Confluence mobile app). Reminders still reach mobile through Confluence notifications. See <a href="#reminders">Reminders</a>.</li>
 </ul>
 <h3>1. Install Reviewmark</h3>
 <ul>
@@ -54,12 +54,12 @@
 <li>The <strong>deactivated-owner queue</strong> — pages whose owner left the company or was never assigned</li>
 <li>The <strong>Rovo-readiness worklist</strong> — stale pages still live in search and Rovo answers</li>
 </ul>
-<p>See <a href="dashboard-and-audit.md">Dashboard and audit trail</a> for filters and CSV export.</p>
+<p>See <a href="#dashboard-and-audit">Dashboard and audit trail</a> for filters and CSV export.</p>
 <h3>4. Do the first three cleanup actions</h3>
 <ul>
-<li><strong>Assign owners.</strong> Open the deactivated-owner/unowned queue and bulk-reassign pages to current owners. Reviewmark suggests a fallback owner (parent-page owner, then space owner) and shows a dry-run preview before writing anything. See <a href="owners-and-reviews.md">Owners and reviews</a>.</li>
+<li><strong>Assign owners.</strong> Open the deactivated-owner/unowned queue and bulk-reassign pages to current owners. Reviewmark suggests a fallback owner (parent-page owner, then space owner) and shows a dry-run preview before writing anything. See <a href="#owners-and-reviews">Owners and reviews</a>.</li>
 <li><strong>Set review cadences.</strong> Apply a cadence (30, 90, 180, or 365 days, or custom) to pages or page trees so every page has a next review date.</li>
-<li><strong>Archive what&#x27;s truly dead.</strong> Select stale pages, preview the archive run (tree impact and inbound-link warnings included), and confirm. Every run can be restored to the exact original spot. See <a href="archiving-and-restore.md">Archiving and restore</a>.</li>
+<li><strong>Archive what&#x27;s truly dead.</strong> Select stale pages, preview the archive run (tree impact and inbound-link warnings included), and confirm. Every run can be restored to the exact original spot. See <a href="#archiving-and-restore">Archiving and restore</a>.</li>
 </ul>
 <h3>Excluding pages</h3>
 <p>Some pages should never be flagged — timeless reference pages, archived-by-design content, or spaces outside your governance scope:</p>
@@ -69,17 +69,17 @@
 <li>Set a <strong>per-page override</strong> (cadence or threshold) from the page&#x27;s Reviewmark byline item.</li>
 </ul>
 <h3>What Reviewmark stores</h3>
-<p>Reviewmark stores page metadata only — page IDs, titles, space IDs, owner account IDs, and dates — inside your Atlassian site. It never stores page bodies (read only transiently during archive previews to detect inbound links), and it makes no calls outside Atlassian. Details: <a href="privacy-policy.md">Privacy policy</a> and <a href="security-statement.md">Security statement</a>.</p>
+<p>Reviewmark stores page metadata only — page IDs, titles, space IDs, owner account IDs, and dates — inside your Atlassian site. It never stores page bodies (read only transiently during archive previews to detect inbound links), and it makes no calls outside Atlassian. Details: <a href="privacy.html">Privacy policy</a> and <a href="security.html">Security statement</a>.</p>
 <h3>Next steps</h3>
 <ul>
-<li><a href="owners-and-reviews.md">Owners and reviews</a> — assignment, fallback owners, bulk reassign, marking pages reviewed</li>
-<li><a href="reminders.md">Reminders</a> — timing, escalation, snooze, opt-out</li>
-<li><a href="archiving-and-restore.md">Archiving and restore</a> — dry-run previews, link warnings, plan differences, restore</li>
-<li><a href="faq.md">FAQ</a> — pricing, data, permissions, mobile</li>
-<li><a href="troubleshooting.md">Troubleshooting</a> — scans, notifications, archive errors</li>
+<li><a href="#owners-and-reviews">Owners and reviews</a> — assignment, fallback owners, bulk reassign, marking pages reviewed</li>
+<li><a href="#reminders">Reminders</a> — timing, escalation, snooze, opt-out</li>
+<li><a href="#archiving-and-restore">Archiving and restore</a> — dry-run previews, link warnings, plan differences, restore</li>
+<li><a href="#faq">FAQ</a> — pricing, data, permissions, mobile</li>
+<li><a href="#troubleshooting">Troubleshooting</a> — scans, notifications, archive errors</li>
 </ul>
 <p>Support: support@reviewmark.app · We reply within 1–2 business days.</p>
-<h2>Owners and reviews</h2>
+<h2 id="owners-and-reviews">Owners and reviews</h2>
 <p>Every governed page in Reviewmark has a named owner and a next review date. Confluence records when a page was last changed, not when someone last checked that it is still correct — Reviewmark stores that second date, and keeps it current.</p>
 <h3>The byline badge</h3>
 <p>Under each governed page&#x27;s title, Reviewmark shows a byline item with:</p>
@@ -106,7 +106,7 @@
 <li>Archive pages nobody should own anymore (via the safe archive preview)</li>
 <li>Export the queue to CSV for planning</li>
 </ul>
-<p>Reminders are never sent to a deactivated account. If a page&#x27;s owner is deactivated, its reminders escalate to the space admin immediately instead (see <a href="reminders.md">Reminders</a>).</p>
+<p>Reminders are never sent to a deactivated account. If a page&#x27;s owner is deactivated, its reminders escalate to the space admin immediately instead (see <a href="#reminders">Reminders</a>).</p>
 <h3>Bulk reassign (with dry-run preview)</h3>
 <p>Bulk actions work on up to <strong>200 pages per run</strong>:</p>
 <ul>
@@ -137,11 +137,11 @@
 </table>
 <h3>Related</h3>
 <ul>
-<li><a href="reminders.md">Reminders</a> — how owners are nudged, escalation, snooze</li>
-<li><a href="archiving-and-restore.md">Archiving and restore</a> — what to do with pages nobody owns</li>
-<li><a href="dashboard-and-audit.md">Dashboard and audit trail</a> — finding unowned and overdue pages across spaces</li>
+<li><a href="#reminders">Reminders</a> — how owners are nudged, escalation, snooze</li>
+<li><a href="#archiving-and-restore">Archiving and restore</a> — what to do with pages nobody owns</li>
+<li><a href="#dashboard-and-audit">Dashboard and audit trail</a> — finding unowned and overdue pages across spaces</li>
 </ul>
-<h2>Reminders</h2>
+<h2 id="reminders">Reminders</h2>
 <p>Reviewmark reminders reach the <strong>right person</strong> — the page owner or a named reviewer — through Confluence itself. There is no separate email system to configure, and no data leaves Atlassian to send them.</p>
 <h3>How a reminder is delivered</h3>
 <p>When a review comes due, Reviewmark posts a <strong>footer comment on the page @mentioning the owner</strong> (or the named reviewer, if one is set). Confluence then notifies that person under their own notification settings — in-app notifications, email, and mobile push all follow the user&#x27;s Confluence preferences.</p>
@@ -166,13 +166,13 @@
 <li><strong>Maximum one reminder per page per week</strong>, no matter how overdue the page is.</li>
 <li><strong>Deactivated owners are never reminded.</strong> If the owner account is deactivated, the reminder escalates to the space admin immediately, and the page appears in the deactivated-owner queue.</li>
 <li><strong>Unassigned pages</strong> escalate to the space admin and appear in the unowned queue.</li>
-<li>Marking the page <strong>reviewed</strong> stops reminders until the next review date. Editing the page resets it to Needs review (see <a href="owners-and-reviews.md">Owners and reviews</a>).</li>
+<li>Marking the page <strong>reviewed</strong> stops reminders until the next review date. Editing the page resets it to Needs review (see <a href="#owners-and-reviews">Owners and reviews</a>).</li>
 </ul>
 <h3>Snooze and opt-out</h3>
 <ul>
 <li><strong>Snooze with a reason.</strong> An owner can snooze a page&#x27;s reminders until a chosen date, with a short reason (for example, &quot;waiting on Q3 policy update&quot;). The snooze and reason are recorded in the audit trail, and reminders resume when the snooze expires.</li>
 <li><strong>Per-page opt-out.</strong> A page can be opted out of reminders entirely from its governance panel — useful for pages governed by a different process. Opted-out pages still appear on the dashboard with their status; they simply don&#x27;t generate reminder comments.</li>
-<li><strong>Exclusions.</strong> Pages excluded by label or space (see <a href="getting-started.md">Getting started</a>) generate no reminders.</li>
+<li><strong>Exclusions.</strong> Pages excluded by label or space (see <a href="#getting-started">Getting started</a>) generate no reminders.</li>
 </ul>
 <h3>Weekly digest (optional)</h3>
 <p>Owners with many pages can enable a <strong>weekly digest</strong>: instead of relying only on per-page comments, Reviewmark maintains an in-app &quot;my pages needing review&quot; list and posts one digest comment per owner per week summarizing their due and overdue pages. The per-page schedule and one-per-week cap still apply.</p>
@@ -181,12 +181,12 @@
 <li>Open the page and check it is still accurate.</li>
 <li>If it is: click <strong>Mark reviewed</strong> in the Reviewmark byline panel. This records the review without editing the page, creating a version, or notifying watchers.</li>
 <li>If it isn&#x27;t: update the page, then mark it reviewed once the update is checked. (Publishing an edit resets the status to Needs review, so the review always covers the final content.)</li>
-<li>If the page should no longer exist: ask a space admin to include it in an archive run — see <a href="archiving-and-restore.md">Archiving and restore</a>.</li>
+<li>If the page should no longer exist: ask a space admin to include it in an archive run — see <a href="#archiving-and-restore">Archiving and restore</a>.</li>
 <li>If you are not the right owner: reassign the page or ask a space admin to. Reminders follow the owner record.</li>
 </ul>
 <h3>Troubleshooting reminders</h3>
-<p>Owner says they were never notified? See <a href="troubleshooting.md#owner-was-not-notified">Troubleshooting</a> — the usual causes are the owner&#x27;s Confluence notification settings, a deactivated owner account, an active snooze/opt-out, or the one-per-week cap.</p>
-<h2>Archiving and restore</h2>
+<p>Owner says they were never notified? See <a href="#owner-was-not-notified">Troubleshooting</a> — the usual causes are the owner&#x27;s Confluence notification settings, a deactivated owner account, an active snooze/opt-out, or the one-per-week cap.</p>
+<h2 id="archiving-and-restore">Archiving and restore</h2>
 <p>Archiving is where governance gets scary: links break, page trees shift, and someone asks &quot;where did my page go?&quot; Reviewmark&#x27;s archiving workflow is built around three safeguards — <strong>preview everything, warn about links, and make every run reversible</strong>.</p>
 <p>Reviewmark never auto-archives and never auto-deletes. A person previews and confirms every run. Deleting content is always a manual Confluence action outside Reviewmark.</p>
 <h3>The archive workflow</h3>
@@ -200,7 +200,7 @@
 <li><strong>Confirm.</strong> Run the archive. Reviewmark uses Confluence&#x27;s <strong>native archive</strong>, so attachments, comments, labels, and page restrictions are preserved by Confluence exactly as they are with manual archiving.</li>
 <li><strong>Review the run log.</strong> Every run records who ran it, when, which pages were archived, which were skipped and why, and each page&#x27;s original parent and position.</li>
 </ul>
-<h3>Plan differences (important)</h3>
+<h3 id="plan-differences-important">Plan differences (important)</h3>
 <p>Confluence&#x27;s archive API is plan-gated by Atlassian. Reviewmark states this in-product and behaves as follows:</p>
 <table>
 <tr><th>Your Confluence plan</th><th>How Reviewmark archives</th></tr>
@@ -230,10 +230,10 @@
 <p>Space homepages and heavily restricted pages sometimes can&#x27;t be archived or moved like ordinary pages. Reviewmark catches these per page, reports them in the preview/run log, and continues with the rest of the run. Handle flagged pages individually in Confluence if needed.</p>
 <h3>Related</h3>
 <ul>
-<li><a href="dashboard-and-audit.md">Dashboard and audit trail</a> — finding archive candidates, the Rovo worklist, run history</li>
-<li><a href="troubleshooting.md#archiving-failed">Troubleshooting</a> — archive errors by plan and permission</li>
+<li><a href="#dashboard-and-audit">Dashboard and audit trail</a> — finding archive candidates, the Rovo worklist, run history</li>
+<li><a href="#archiving-failed">Troubleshooting</a> — archive errors by plan and permission</li>
 </ul>
-<h2>Dashboard and audit trail</h2>
+<h2 id="dashboard-and-audit">Dashboard and audit trail</h2>
 <p>The dashboard is Reviewmark&#x27;s cross-space governance view: every governed space, every owner, every overdue page — in one place, on any Confluence plan. The audit trail is the proof: who reviewed, reassigned, archived, or restored what, and when.</p>
 <h3>What the dashboard shows</h3>
 <ul>
@@ -241,7 +241,7 @@
 <li><strong>Worst-first work queue:</strong> the most overdue and stale pages first, so cleanup starts where the risk is.</li>
 <li><strong>Per-space rollups:</strong> freshness and ownership health by space — find the space that needs attention without opening spaces one at a time.</li>
 <li><strong>Per-owner rollups:</strong> due and overdue counts by owner — balance cleanup work and spot owners with unrealistic loads.</li>
-<li><strong>Deactivated-owner queue:</strong> pages whose owner is deactivated or unassigned, with suggested fallback owners. See <a href="owners-and-reviews.md">Owners and reviews</a>.</li>
+<li><strong>Deactivated-owner queue:</strong> pages whose owner is deactivated or unassigned, with suggested fallback owners. See <a href="#owners-and-reviews">Owners and reviews</a>.</li>
 <li><strong>Rovo-readiness worklist:</strong> stale pages that are still live in Confluence search and Rovo answers, sorted by last-edit age (oldest first). Each entry jumps straight to the archive preview. Archiving a page excludes it from search and Rovo results, so this worklist is how you stop AI answers quoting content your team no longer stands behind. Reviewmark makes no AI calls itself — the worklist is built from dates, owners, and review status only.</li>
 </ul>
 <h3>Filters and CSV export</h3>
@@ -266,15 +266,15 @@
 </ul>
 <p>Audit entries cannot be edited or deleted through the app. If your license lapses, the dashboard and audit history remain available <strong>read-only</strong> and exportable — your proof of governance survives the subscription. Reviewmark never deletes customer data on license lapse.</p>
 <h3>Permissions on the dashboard</h3>
-<p>Dashboard results respect Confluence permissions: users see governance data for pages they have permission to view. Site-wide configuration is limited to site admins; space settings to space admins. Bulk actions from the dashboard act with the invoking user&#x27;s permissions, with restricted pages skipped and reported (see <a href="owners-and-reviews.md">Owners and reviews</a>).</p>
+<p>Dashboard results respect Confluence permissions: users see governance data for pages they have permission to view. Site-wide configuration is limited to site admins; space settings to space admins. Bulk actions from the dashboard act with the invoking user&#x27;s permissions, with restricted pages skipped and reported (see <a href="#owners-and-reviews">Owners and reviews</a>).</p>
 <h3>Related</h3>
 <ul>
-<li><a href="getting-started.md">Getting started</a> — first scan and dashboard tour</li>
-<li><a href="archiving-and-restore.md">Archiving and restore</a> — acting on the stale and Rovo worklists</li>
-<li><a href="faq.md">FAQ</a> — what data the dashboard is built from</li>
+<li><a href="#getting-started">Getting started</a> — first scan and dashboard tour</li>
+<li><a href="#archiving-and-restore">Archiving and restore</a> — acting on the stale and Rovo worklists</li>
+<li><a href="#faq">FAQ</a> — what data the dashboard is built from</li>
 </ul>
-<h2>Frequently asked questions</h2>
-<h3>Pricing, free tier, and trials</h3>
+<h2 id="faq">Frequently asked questions</h2>
+<h3 id="pricing-free-tier-and-trials">Pricing, free tier, and trials</h3>
 <p><strong>How much does Reviewmark cost?</strong></p>
 <p>Free for sites with up to 10 Confluence users, with full features. Paid tiers, per user per month on monthly billing: <strong>$2.00</strong> (11–100 users), <strong>$1.60</strong> (101–500), <strong>$1.20</strong> (501–2,000), <strong>$0.85</strong> (2,001+). Annual billing is 10× the monthly rate ($20.00 / $16.00 / $12.00 / $8.50 per user per year). Billing is handled by Atlassian; the user count is your site&#x27;s Confluence user count. Example: a 50-user site pays $100/month, or $1,000/year.</p>
 <p><strong>Will the price change on us?</strong></p>
@@ -285,17 +285,17 @@
 <p>Reviewmark switches to <strong>read-only</strong>: the dashboard and audit history remain visible and exportable, scans and reminders pause, and no writes are made. Your governance data is retained — it is never deleted on license lapse. Renewing restores full function with your data intact.</p>
 <p><strong>We&#x27;re on the free tier and grew past 10 users. What happens?</strong></p>
 <p>Atlassian billing moves you to the paid tier for your user count. Your governance data carries over unchanged.</p>
-<h3>What data does Reviewmark store?</h3>
+<h3 id="what-data-does-reviewmark-store">What data does Reviewmark store?</h3>
 <p><strong>Stored (page metadata only):</strong> page IDs, titles, space IDs, parent IDs, owner/reviewer account IDs and display names, created / last-modified / last-reviewed dates, labels, inbound-link counts, review dates and cadences, reminder state, archive run records, and the audit trail.</p>
 <p><strong>Never stored:</strong> page bodies. Reviewmark never stores page content; page bodies are read only transiently during an archive preview to detect inbound links. Email addresses are not required and not stored — owners are identified by Atlassian account ID.</p>
-<p><strong>Where is it stored?</strong> Inside your Atlassian site: Forge-hosted storage plus one Confluence content property per governed page. Data residency follows your Confluence site. See the <a href="privacy-policy.md">Privacy policy</a> and <a href="security-statement.md">Security statement</a>.</p>
+<p><strong>Where is it stored?</strong> Inside your Atlassian site: Forge-hosted storage plus one Confluence content property per governed page. Data residency follows your Confluence site. See the <a href="privacy.html">Privacy policy</a> and <a href="security.html">Security statement</a>.</p>
 <p><strong>Does any data leave Atlassian?</strong></p>
 <p>No. Reviewmark runs on Atlassian Forge with zero external egress — no external servers, no analytics SDKs, no third-party processors beyond Atlassian. Reminders are Confluence comments with @mentions, delivered by Confluence itself.</p>
 <p><strong>What does &quot;Runs on Atlassian&quot; mean?</strong></p>
 <p>The app runs exclusively on Atlassian-hosted compute and storage, follows your site&#x27;s data residency, and gives admins control over egress (Reviewmark requests none). The badge is applied automatically by Atlassian when an app meets the criteria.</p>
 <h3>Features and behavior</h3>
 <p><strong>Does Reviewmark work on Standard and Free Confluence plans?</strong></p>
-<p>Yes — scanning, owners, reminders, the cross-space dashboard, and the audit trail work on every plan. The one plan-dependent behavior is archiving, because Confluence&#x27;s archive API is plan-gated: Premium/Enterprise archives in bulk (≤300 pages per call); Standard archives one page at a time through the same previewed run; Free cannot API-archive, so Reviewmark labels archive candidates and guides a move to an archive space. See <a href="archiving-and-restore.md">Archiving and restore</a>.</p>
+<p>Yes — scanning, owners, reminders, the cross-space dashboard, and the audit trail work on every plan. The one plan-dependent behavior is archiving, because Confluence&#x27;s archive API is plan-gated: Premium/Enterprise archives in bulk (≤300 pages per call); Standard archives one page at a time through the same previewed run; Free cannot API-archive, so Reviewmark labels archive candidates and guides a move to an archive space. See <a href="#archiving-and-restore">Archiving and restore</a>.</p>
 <p><strong>Does Reviewmark delete pages?</strong></p>
 <p>No. Reviewmark never auto-archives and never auto-deletes. Archiving uses Confluence&#x27;s native archive, is previewed and confirmed by a person every time, and is reversible: restore uses Confluence's own Restore click, then Reviewmark returns the page to its exact original position. Deleting is always a manual Confluence action.</p>
 <p><strong>Does marking a page reviewed notify watchers or create a version?</strong></p>
@@ -313,18 +313,18 @@
 <p>The Reviewmark interface (dashboard, byline panel, settings) is desktop web — Forge apps do not render in the Confluence mobile app. Reminders still reach mobile: they are Confluence @mentions, so they arrive through mobile notifications and email. Owners act on reminders (mark reviewed, update the page) from desktop.</p>
 <h3>Permissions</h3>
 <p><strong>Why does Reviewmark ask for these permissions?</strong></p>
-<p>Each requested scope maps to a specific function — scanning page metadata, storing governance properties, posting reminder comments, checking permissions before bulk actions, and calling Confluence&#x27;s native archive. The full scope-by-scope justification is in the <a href="security-statement.md">Security statement</a>. Scopes never override Confluence permissions: bulk actions act with the invoking user&#x27;s permissions, and restricted pages are skipped and reported.</p>
+<p>Each requested scope maps to a specific function — scanning page metadata, storing governance properties, posting reminder comments, checking permissions before bulk actions, and calling Confluence&#x27;s native archive. The full scope-by-scope justification is in the <a href="security.html">Security statement</a>. Scopes never override Confluence permissions: bulk actions act with the invoking user&#x27;s permissions, and restricted pages are skipped and reported.</p>
 <p><strong>Who can configure Reviewmark?</strong></p>
 <p>Site admins manage site setup and governed spaces. Space admins manage their space&#x27;s thresholds and defaults. Page owners manage their pages&#x27; reviews and snoozes.</p>
 <h3>Uninstall and data removal</h3>
 <p><strong>How do we remove Reviewmark&#x27;s data?</strong></p>
-<p>Use the admin <strong>&quot;remove governance data&quot;</strong> action in Reviewmark settings: it deletes Reviewmark&#x27;s stored records, per-page governance properties, and governance labels. We recommend running it before uninstalling. On uninstall, Forge-hosted app storage is handled per Atlassian&#x27;s Forge data lifecycle; content properties on pages are removed by the in-app erasure action. Export your audit trail to CSV first if you need to retain it. Details: <a href="privacy-policy.md">Privacy policy</a>.</p>
+<p>Use the admin <strong>&quot;remove governance data&quot;</strong> action in Reviewmark settings: it deletes Reviewmark&#x27;s stored records, per-page governance properties, and governance labels. We recommend running it before uninstalling. On uninstall, Forge-hosted app storage is handled per Atlassian&#x27;s Forge data lifecycle; content properties on pages are removed by the in-app erasure action. Export your audit trail to CSV first if you need to retain it. Details: <a href="privacy.html">Privacy policy</a>.</p>
 <p><strong>Can we export our data?</strong></p>
 <p>Yes. Any dashboard view and the audit trail export to CSV at any time, including in read-only mode after a license lapse.</p>
 <h3>Support</h3>
 <p><strong>How do we get help?</strong></p>
 <p>Email support@reviewmark.app. We reply within <strong>1–2 business days</strong>. The troubleshooting guide covers the most common issues (scans, notifications, archive errors, licensing). For security reports, use support@reviewmark.app.</p>
-<h2>Troubleshooting</h2>
+<h2 id="troubleshooting">Troubleshooting</h2>
 <p>If your issue isn&#x27;t covered here, email support@reviewmark.app — we reply within 1–2 business days. Including your Confluence plan (Free / Standard / Premium / Enterprise), the affected space, and a screenshot of any Reviewmark message speeds things up.</p>
 <h3>Scan didn&#x27;t run, or pages are missing</h3>
 <p><strong>Check the basics first:</strong></p>
@@ -337,7 +337,7 @@
 <li><strong>Large site still scanning?</strong> First scans on large sites run in the background with progress on the dashboard and resume automatically if interrupted. Later scans are incremental and much faster.</li>
 </ul>
 <p><strong>Counts look wrong?</strong> Freshness buckets combine last-edit and last-reviewed dates with your thresholds. A page edited recently but never reviewed can still be Due soon if its review date has passed — that&#x27;s by design. Check the page&#x27;s byline panel for its review date, cadence, and last-reviewed record.</p>
-<h3>Owner was not notified</h3>
+<h3 id="owner-was-not-notified">Owner was not notified</h3>
 <p>Reminders are Confluence comments with @mentions, delivered by Confluence under the owner&#x27;s own notification settings. Work through these causes:</p>
 <ul>
 <li><strong>Owner&#x27;s notification settings.</strong> If the owner has muted Confluence email/mobile notifications, Reviewmark cannot override that. Ask the owner to check their Confluence notification preferences. The reminder comment itself is on the page — open the page to confirm it was posted.</li>
@@ -348,8 +348,8 @@
 <li><strong>Comment permission.</strong> The reminder is posted by the app; if the space restricts commenting for the app, the reminder fails and the failure is surfaced on the dashboard. A space admin can adjust space permissions.</li>
 <li><strong>Wrong owner on record.</strong> If the page was reassigned, reminders follow the new owner. Check the owner in the byline panel and the audit trail.</li>
 </ul>
-<h3>Archiving failed</h3>
-<p><strong>&quot;Archiving isn&#x27;t available on your plan&quot; (Free).</strong> Expected behavior: Confluence does not allow API archiving on Free plans. Reviewmark labels your previewed pages as archive candidates and guides a move to an archive space instead. See <a href="archiving-and-restore.md#plan-differences-important">Archiving and restore</a>.</p>
+<h3 id="archiving-failed">Archiving failed</h3>
+<p><strong>&quot;Archiving isn&#x27;t available on your plan&quot; (Free).</strong> Expected behavior: Confluence does not allow API archiving on Free plans. Reviewmark labels your previewed pages as archive candidates and guides a move to an archive space instead. See <a href="#plan-differences-important">Archiving and restore</a>.</p>
 <p><strong>Bulk run is slow (Standard).</strong> Expected: Confluence&#x27;s archive API accepts one page at a time on Standard, so Reviewmark runs your previewed run page by page. The run log shows progress; the preview, safeguards, and restore are identical to Premium.</p>
 <p><strong>Some pages were skipped.</strong> Skips are reported per page in the preview and run log. Common reasons:</p>
 <ul>
@@ -369,8 +369,8 @@
 <h3>License and upgrade issues</h3>
 <ul>
 <li><strong>Dashboard is read-only with an upgrade banner:</strong> your trial ended or your license lapsed. Renew through Atlassian Marketplace. Your data is retained and exportable in read-only mode.</li>
-<li><strong>Site grew past 10 users:</strong> the free tier covers sites with up to 10 Confluence users. Beyond that, Atlassian billing applies the paid tier for your user count ($2.00/user/month at 11–100 users; see <a href="faq.md#pricing-free-tier-and-trials">FAQ</a>).</li>
-<li><strong>Asked to approve an app upgrade:</strong> when Reviewmark requests new permissions in a major version, site admins must approve the upgrade before it applies. Review the permission changes on the approval screen; the <a href="security-statement.md">Security statement</a> explains what each scope is for. Until approved, your site keeps running the previous version.</li>
+<li><strong>Site grew past 10 users:</strong> the free tier covers sites with up to 10 Confluence users. Beyond that, Atlassian billing applies the paid tier for your user count ($2.00/user/month at 11–100 users; see <a href="#pricing-free-tier-and-trials">FAQ</a>).</li>
+<li><strong>Asked to approve an app upgrade:</strong> when Reviewmark requests new permissions in a major version, site admins must approve the upgrade before it applies. Review the permission changes on the approval screen; the <a href="security.html">Security statement</a> explains what each scope is for. Until approved, your site keeps running the previous version.</li>
 <li><strong>Trial shows as active but features are limited:</strong> trials are full-featured. If features look limited during a trial, check the plan-dependent archive behavior above first, then contact support.</li>
 </ul>
 <h3>Still stuck?</h3>
