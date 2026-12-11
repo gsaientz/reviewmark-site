@@ -37,7 +37,7 @@
 <tr><td>Labels and link counts</td><td>Confluence labels on governed pages; counts of inbound links to a page</td><td>Exclusions, filtering, archive-preview warnings</td></tr>
 <tr><td>Reviewmark records</td><td>Governance settings, snoozes with reasons, archive/restore run logs, audit entries</td><td>Operate the features described in the documentation</td></tr>
 </table>
-<p><strong>Data we do not process:</strong></p>
+<p><strong>Data we never store:</strong></p>
 <ul>
 <li><strong>Page bodies/content.</strong> Reviewmark never stores the body of any Confluence page. Scans and all other features use metadata fields only; the single exception is the archive preview, which reads same-space page bodies transiently (in memory, never stored, never leaving Atlassian) to detect links to a page being archived.</li>
 <li><strong>Email addresses.</strong> Owners are identified by Atlassian account ID. Reviewmark does not require or store email addresses.</li>
