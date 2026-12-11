@@ -22,7 +22,7 @@
 <p>This policy describes how Reviewmark, a Confluence Cloud app built on Atlassian Forge, processes data. It is written to be plain and checkable: if a statement here ever stops being true, we will update this policy before the change takes effect for existing customers.</p>
 <h2>The short version</h2>
 <ul>
-<li>Reviewmark stores <strong>page metadata only</strong> — never page bodies. Page bodies are read only transiently during an archive preview to detect inbound links.</li>
+<li>Reviewmark stores <strong>page metadata only</strong> — never page bodies. Page bodies are read transiently in memory only during an archive preview (inbound-link detection) and during restore (read and written back to the recorded position) — never stored.</li>
 <li>All Reviewmark data stays <strong>inside your Atlassian site</strong>. The app makes no calls to systems outside Atlassian.</li>
 <li>We have <strong>no external servers and no sub-processors beyond Atlassian</strong>.</li>
 <li>You can <strong>export</strong> your governance data at any time and <strong>erase</strong> it with an in-app admin action.</li>
@@ -39,7 +39,7 @@
 </table>
 <p><strong>Data we never store:</strong></p>
 <ul>
-<li><strong>Page bodies/content.</strong> Reviewmark never stores the body of any Confluence page. Scans and all other features use metadata fields only; the single exception is the archive preview, which reads same-space page bodies transiently (in memory, never stored, never leaving Atlassian) to detect links to a page being archived.</li>
+<li><strong>Page bodies/content.</strong> Reviewmark never stores the body of any Confluence page. Scans and all other features use metadata fields only; the two exceptions are the archive preview, which reads same-space page bodies transiently (in memory, never stored, never leaving Atlassian) to detect links to a page being archived, and restore, which reads a page body and writes it back to its recorded position (never stored).</li>
 <li><strong>Email addresses.</strong> Owners are identified by Atlassian account ID. Reviewmark does not require or store email addresses.</li>
 <li><strong>Attachments, comments content, or files</strong> beyond what Confluence itself preserves during native archiving (Reviewmark does not copy them).</li>
 <li><strong>Tracking/analytics data.</strong> Reviewmark ships no analytics SDK, advertising, or third-party trackers.</li>

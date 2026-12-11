@@ -28,10 +28,10 @@
 <li><strong>No vendor access to customer data.</strong> Northbeam Labs does not operate servers holding customer data and has no access to a site&#x27;s Reviewmark records. Support works from information customers choose to share (exports, screenshots, logs).</li>
 </ul>
 <h2>What data is processed — and what is not</h2>
-<p><strong>Processed:</strong> page metadata, plus page bodies read transiently in memory during an archive preview only, to detect inbound links — bodies are never stored. Metadata processed: page IDs, titles, space IDs/keys, parent IDs, page status, labels, inbound-link counts; created/last-modified/last-reviewed dates; review dates and cadences; Atlassian account IDs and display names of owners, reviewers, and audit actors; reminder state; archive/restore run records; audit entries.</p>
+<p><strong>Processed:</strong> page metadata, plus page bodies read transiently in memory only during an archive preview, to detect inbound links, and during restore, to write the page back to its recorded position — bodies are never stored. Metadata processed: page IDs, titles, space IDs/keys, parent IDs, page status, labels, inbound-link counts; created/last-modified/last-reviewed dates; review dates and cadences; Atlassian account IDs and display names of owners, reviewers, and audit actors; reminder state; archive/restore run records; audit entries.</p>
 <p><strong>Never stored:</strong></p>
 <ul>
-<li>Page bodies/content — scans request metadata fields only; archive previews read bodies transiently in memory to detect inbound links and never store them</li>
+<li>Page bodies/content — scans request metadata fields only; archive previews read bodies transiently in memory to detect inbound links, and restore reads a page body to write it back to its recorded position; bodies are never stored</li>
 <li>Email addresses (owners are identified by account ID)</li>
 <li>Attachment or comment contents (Confluence preserves them during native archiving; Reviewmark does not copy them)</li>
 <li>Analytics or tracking data (no analytics SDKs or third-party trackers)</li>
@@ -57,7 +57,7 @@
 <tr><th>Scope</th><th>Justification</th></tr>
 <tr><td>`storage:app`</td><td>Forge-hosted storage for the governance index, settings, scan state, and audit records.</td></tr>
 <tr><td>`search:confluence`</td><td>CQL search by space/date/labels during scans (metadata fields only).</td></tr>
-<tr><td>`read:confluence-content.all`</td><td>Page metadata (version/history dates, space, labels, ancestors) for flagged pages, and page bodies read transiently during archive previews to detect inbound links (never stored).</td></tr>
+<tr><td>`read:confluence-content.all`</td><td>Page metadata (version/history dates, space, labels, ancestors) for flagged pages, and page bodies read transiently during archive previews to detect inbound links and during restore to write the page back (never stored).</td></tr>
 <tr><td>`read:confluence-content.summary`</td><td>Lightweight content summaries for dashboard listings.</td></tr>
 <tr><td>`read:confluence-space.summary`</td><td>List spaces for governed-space selection and per-space rollups.</td></tr>
 <tr><td>`read:space:confluence`</td><td>Space details/operations for correct space-level gating.</td></tr>

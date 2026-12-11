@@ -69,7 +69,7 @@
 <li>Set a <strong>per-page override</strong> (cadence or threshold) from the page&#x27;s Reviewmark byline item.</li>
 </ul>
 <h3>What Reviewmark stores</h3>
-<p>Reviewmark stores page metadata only — page IDs, titles, space IDs, owner account IDs, and dates — inside your Atlassian site. It never stores page bodies (read only transiently during archive previews to detect inbound links), and it makes no calls outside Atlassian. Details: <a href="privacy.html">Privacy policy</a> and <a href="security.html">Security statement</a>.</p>
+<p>Reviewmark stores page metadata only — page IDs, titles, space IDs, owner account IDs, and dates — inside your Atlassian site. It never stores page bodies (read transiently in memory only during archive previews, to detect inbound links, and during restore, to write the page back to its recorded position — never stored), and it makes no calls outside Atlassian. Details: <a href="privacy.html">Privacy policy</a> and <a href="security.html">Security statement</a>.</p>
 <h3>Next steps</h3>
 <ul>
 <li><a href="#owners-and-reviews">Owners and reviews</a> — assignment, fallback owners, bulk reassign, marking pages reviewed</li>
@@ -276,7 +276,7 @@
 <h2 id="faq">Frequently asked questions</h2>
 <h3 id="pricing-free-tier-and-trials">Pricing, free tier, and trials</h3>
 <p><strong>How much does Reviewmark cost?</strong></p>
-<p>Free for sites with up to 10 Confluence users, with full features. Paid tiers, per user per month on monthly billing: <strong>$2.00</strong> (11–100 users), <strong>$1.60</strong> (101–500), <strong>$1.20</strong> (501–2,000), <strong>$0.85</strong> (2,001+). Annual billing is 10× the monthly rate ($20.00 / $16.00 / $12.00 / $8.50 per user per year). Billing is handled by Atlassian; the user count is your site&#x27;s Confluence user count. Example: a 50-user site pays $100/month, or $1,000/year.</p>
+<p>Free for sites with up to 10 Confluence users, with full features. Paid tiers, per user per month on monthly billing: <strong>$2.00</strong> (11–100 users), <strong>$1.60</strong> (101–1,000), <strong>$1.20</strong> (1,001–2,500), <strong>$0.85</strong> (2,501+). Annual billing is 10× the monthly rate ($20.00 / $16.00 / $12.00 / $8.50 per user per year). Billing is handled by Atlassian; the user count is your site&#x27;s Confluence user count. Example: a 50-user site pays $100/month, or $1,000/year.</p>
 <p><strong>Will the price change on us?</strong></p>
 <p>Our pricing pledge: prices for existing customers change only with <strong>90 days&#x27; notice, never mid-term</strong>. The full tier table is published on the Marketplace listing.</p>
 <p><strong>How does the trial work?</strong></p>
@@ -287,7 +287,7 @@
 <p>Atlassian billing moves you to the paid tier for your user count. Your governance data carries over unchanged.</p>
 <h3 id="what-data-does-reviewmark-store">What data does Reviewmark store?</h3>
 <p><strong>Stored (page metadata only):</strong> page IDs, titles, space IDs, parent IDs, owner/reviewer account IDs and display names, created / last-modified / last-reviewed dates, labels, inbound-link counts, review dates and cadences, reminder state, archive run records, and the audit trail.</p>
-<p><strong>Never stored:</strong> page bodies. Reviewmark never stores page content; page bodies are read only transiently during an archive preview to detect inbound links. Email addresses are not required and not stored — owners are identified by Atlassian account ID.</p>
+<p><strong>Never stored:</strong> page bodies. Reviewmark never stores page content; page bodies are read transiently in memory only during an archive preview, to detect inbound links, and during restore, to write the page back to its recorded position — never stored. Email addresses are not required and not stored — owners are identified by Atlassian account ID.</p>
 <p><strong>Where is it stored?</strong> Inside your Atlassian site: Forge-hosted storage plus one Confluence content property per governed page. Data residency follows your Confluence site. See the <a href="privacy.html">Privacy policy</a> and <a href="security.html">Security statement</a>.</p>
 <p><strong>Does any data leave Atlassian?</strong></p>
 <p>No. Reviewmark runs on Atlassian Forge with zero external egress — no external servers, no analytics SDKs, no third-party processors beyond Atlassian. Reminders are Confluence comments with @mentions, delivered by Confluence itself.</p>
